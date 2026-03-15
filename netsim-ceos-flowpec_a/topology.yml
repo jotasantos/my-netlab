@@ -1,0 +1,33 @@
+defaults.device: eos
+defaults.devices.eos.clab.image: ceos:4.27.3F
+defaults.devices.linux.image: alpine
+provider: clab
+
+module: [ ospf, bgp ]
+
+bgp:
+  as_list:
+    65000:
+      members: [ rr ]
+    65001:
+      members: [ r1 ]
+    65002:
+      members: [ r2 ]
+    65003:
+      members: [ r3 ]
+
+
+nodes:
+  rr:
+         device: cumulus
+  r1:
+  r2:
+  r3:
+  servera:
+    device: linux
+    module: [ ]
+  serverb:
+    device: linux
+    module: [ ]
+
+links: [ r3-r1, r3-r2, r3-rr, r1-servera, r2-serverb]

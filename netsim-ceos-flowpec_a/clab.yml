@@ -1,0 +1,71 @@
+name: netsim-ceos-
+
+mgmt:
+  network: netlab_mgmt
+  ipv4-subnet: 192.168.121.0/24
+  # Note: 'start' not validated
+topology:
+  nodes:
+    rr:
+      mgmt-ipv4: 192.168.121.101
+      kind: cvx
+      image: networkop/cx:4.4.0
+      runtime: docker
+      group: as65000
+      binds:
+      - clab_files/rr/interfaces:/etc/network/interfaces
+    r1:
+      mgmt-ipv4: 192.168.121.102
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.27.3F
+      runtime: docker
+      group: as65001
+    r2:
+      mgmt-ipv4: 192.168.121.103
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.27.3F
+      runtime: docker
+      group: as65002
+    r3:
+      mgmt-ipv4: 192.168.121.104
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.27.3F
+      runtime: docker
+      group: as65003
+    servera:
+      mgmt-ipv4: 192.168.121.105
+      kind: linux
+      image: alpine
+      runtime: docker
+      group: 
+      binds:
+      - clab_files/servera/hosts:/etc/hosts
+    serverb:
+      mgmt-ipv4: 192.168.121.106
+      kind: linux
+      image: alpine
+      runtime: docker
+      group: 
+      binds:
+      - clab_files/serverb/hosts:/etc/hosts
+
+
+  links:
+  - endpoints:
+    - "r1:et1"
+    - "r3:et1"
+  - endpoints:
+    - "r2:et1"
+    - "r3:et2"
+  - endpoints:
+    - "rr:swp1"
+    - "r3:et3"
+  - endpoints:
+    - "r1:et2"
+    - "servera:eth1"
+  - endpoints:
+    - "r2:et2"
+    - "serverb:eth1"

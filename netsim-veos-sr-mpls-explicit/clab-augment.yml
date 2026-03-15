@@ -1,0 +1,60 @@
+name: srvpnv4
+prefix: "clab"
+
+mgmt:
+  network: netlab_mgmt
+  ipv4-subnet: 192.168.121.0/24
+  # Note: 'start' not validated
+  bridge: libvirt-mgmt
+topology:
+  nodes:
+    p1:
+      mgmt-ipv4: 192.168.121.107
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.34.2F
+      runtime: docker
+      group: p,gr_core
+    p2:
+      mgmt-ipv4: 192.168.121.108
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.34.2F
+      runtime: docker
+      group: p,gr_core
+    p3:
+      mgmt-ipv4: 192.168.121.109
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.34.2F
+      runtime: docker
+      group: p
+    p4:
+      mgmt-ipv4: 192.168.121.110
+      kind: ceos
+      env: {'INTFTYPE': 'et', 'CLAB_MGMT_VRF': 'management'}
+      image: ceos:4.34.2F
+      runtime: docker
+      group: p,gr_core
+
+    virbr6:
+      kind: bridge
+    virbr2:
+      kind: bridge
+
+  links:
+  - endpoints:
+    - "p1:et1"
+    - "virbr6:bni0n7i1"
+  - endpoints:
+    - "p1:et2"
+    - "p2:et1"
+  - endpoints:
+    - "p2:et2"
+    - "p3:et1"
+  - endpoints:
+    - "p3:et2"
+    - "p4:et1"
+  - endpoints:
+    - "p4:et2"
+    - "virbr2:bni0n10i2"

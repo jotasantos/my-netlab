@@ -1,0 +1,10 @@
+**
+
+!.gitignore
+!*.md
+!*.png
+!*.json
+!*.yml
+
+!netsim*
+!bgplab*
